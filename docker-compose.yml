@@ -1,0 +1,17 @@
+version: "3"
+services:
+  mock-api:
+    build: ./mock-api
+    ports:
+      - "8081:8081"
+
+  alerts-service:
+    build: ./alerts-service
+    ports:
+      - "8080:8080"
+    environment:
+      MOCK_API_URL: http://mock-api:8081/alerts
+      FETCH_INTERVAL: 10s
+    depends_on:
+      - mock-api
+
